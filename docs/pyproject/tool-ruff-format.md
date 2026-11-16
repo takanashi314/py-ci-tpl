@@ -168,8 +168,13 @@ Ruffにおける開発中のスタイルを整形に適用するかどうか。�
 
 ## References
 
-- [Ruffの設定一覧（`format`）](https://docs.astral.sh/ruff/settings/#format)
-- [Ruff 0.17.2の`FormatOptions`定義](https://github.com/astral-sh/ruff/blob/0.17.2/crates/ruff_workspace/src/options.rs#L3999-L4312)
-- [Ruff 0.17.2のフォーマッタ公式ガイド](https://github.com/astral-sh/ruff/blob/0.17.2/docs/formatter.md)
-- [フォーマッタの設定衝突を検出する条件](https://github.com/astral-sh/ruff/blob/0.17.2/crates/ruff/src/commands/format.rs#L1083-L1266)
-- [Gitの`eol`属性](https://git-scm.com/docs/gitattributes#_eol)
+- Ruff公式ドキュメントの`format`の設定一覧
+    - https://docs.astral.sh/ruff/settings/#format
+- Ruff 0.17.2の`FormatOptions`定義
+    - https://github.com/astral-sh/ruff/blob/0.17.2/crates/ruff_workspace/src/options.rs#L3999-L4312
+- Ruff 0.17.2のフォーマッタ公式ガイド
+    - https://github.com/astral-sh/ruff/blob/0.17.2/docs/formatter.md
+- Ruff 0.17.2のフォーマッタの設定衝突を検出する条件
+    - https://github.com/astral-sh/ruff/blob/0.17.2/crates/ruff/src/commands/format.rs#L1083-L1266
+- Gitの`eol`属性
+    - https://git-scm.com/docs/gitattributes#_eol
