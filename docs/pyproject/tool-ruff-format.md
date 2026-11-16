@@ -19,7 +19,8 @@
 - 既定値：`"space"`
 - 設定値：未指定
 
-> [!CAUTION]
+> **CAUTION**
+>
 > `"tab"`を指定した状態で`W191`（タブによるインデント）を有効にすると、`ruff format`は設定の衝突を警告する。
 
 ### `quote-style`
@@ -32,10 +33,12 @@
 - 既定値：`"double"`
 - 設定値：未指定
 
-> [!TIP]
+> **TIP**
+>
 > エスケープを減らせる場合、優先設定と異なる引用符が使われることがある。例えば、`"double"`を指定しても`'say "hi"'`は一重引用符のまま残る。三重引用符の文字列やdocstringでは、`"single"`を指定しても`"""`を優先する。
 
-> [!CAUTION]
+> **CAUTION**
+>
 > `Q000`または`Q003`が有効で、`lint.flake8-quotes.inline-quotes`と`quote-style`の一方が`"single"`、もう一方が`"double"`の場合、`ruff format`は警告する。`Q001`と`Q002`は、それぞれ`multiline-quotes`と`docstring-quotes`で引用符を指定する。
 
 ### `nested-string-quote-style`
@@ -55,7 +58,8 @@ f"{data['name']}"  # alternating
 f"{data["name"]}"  # preferred
 ```
 
-> [!TIP]
+> **TIP**
+>
 > この項目は整形対象のPythonバージョンが3.12以上の場合に効く。上の例で外側と内側に同じ引用符を使えるのはPython 3.12以降である。本構成では、通常の設定探索で`requires-python = "==3.15.*"`から`py315`が推測される。
 
 ### `line-ending`
@@ -75,7 +79,8 @@ Windowsなどで本構成を利用して、何か不具合があったときに�
 - 既定値：`"auto"`
 - 設定値：`"auto"`
 
-> [!CAUTION]
+> **CAUTION**
+>
 > `"lf"`を指定した状態で、整形対象のファイルがGitによってCRLFでチェックアウトされると、`ruff format --check`で未整形と判定され得る。Git側でチェックアウト時の改行コードを指定する場合は`.gitattributes`の`eol`を使う。
 
 ### `skip-magic-trailing-comma`
@@ -88,7 +93,8 @@ Windowsなどで本構成を利用して、何か不具合があったときに�
 - 既定値：`false`
 - 設定値：未指定
 
-> [!CAUTION]
+> **CAUTION**
+>
 > この項目を`true`にした場合、`I001`（import文の並べ替え）が有効で、`[tool.ruff.lint.isort]`の`force-single-line = false`と`split-on-trailing-comma = true`がそろうと、`ruff format`は設定の衝突を警告する。
 
 ## File Selection
@@ -110,7 +116,8 @@ Windowsなどで本構成を利用して、何か不具合があったときに�
 exclude = ["src/generated/**"]
 ```
 
-> [!CAUTION]
+> **CAUTION**
+>
 > ファイルをコマンドに直接渡したときも除外を適用するには、`[tool.ruff]`で`force-exclude = true`を指定するか、`ruff format --force-exclude`を使う。
 
 ## Docstrings
@@ -125,7 +132,8 @@ docstring内のPythonコード例を整形するかどうか。doctest形式、M
 - 既定値：`false`
 - 設定値：未指定
 
-> [!CAUTION]
+> **CAUTION**
+>
 > この項目を`true`にすると、言語指定のないMarkdownのフェンス付きコードブロックやreStructuredTextのリテラルブロックも、Pythonとして解析できれば整形の対象になる。例えば、JSONのつもりで書いた`{"a":1}`が`{"a": 1}`に整形される。
 
 ### `docstring-code-line-length`
@@ -138,7 +146,8 @@ docstring内のコード例を折り返す際の行の長さの目安。`"dynami
 - 既定値：`"dynamic"`
 - 設定値：未指定
 
-> [!TIP]
+> **TIP**
+>
 > 整数を指定した場合、インデントを含む整形後の行が`line-length`を超えることがある。
 
 ## Others
@@ -153,7 +162,8 @@ Ruffにおける開発中のスタイルを整形に適用するかどうか。�
 - 既定値：`false`（上位の`preview`も未指定の場合）
 - 設定値：未指定
 
-> [!TIP]
+> **TIP**
+>
 > `[tool.ruff]`で`preview = true`を指定した状態で、`[tool.ruff.format]`に`preview = false`を書くと、整形だけをpreviewモードから外せる。
 
 ## References
