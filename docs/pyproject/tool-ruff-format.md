@@ -2,40 +2,136 @@
 
 本稿では`pyproject.toml`の`[tool.ruff.format]`について述べる。
 
-`uv run ruff format`で整形する。`uv run ruff format --check`は、ファイルを書き換えずに整形が必要かを確認する。
-
 行の長さとインデント幅は`[tool.ruff]`で指定する。本構成では`line-length = 88`と`indent-width = 4`を明示している。
 
+## Command
+
+`uv run ruff format`: `[tool.ruff.format]`に従って整形(format)を行う。
+`uv run ruff format --check`: 整形が必要かどうか確認する。ファイルの書き換えはない。
 
 ## Style
 
 ### `indent-style`
 
-インデントに使う文字。`"space"`は、インデント1段に`[tool.ruff]`の`indent-width`で指定した数のスペースを使う。`"tab"`は、1段にタブ1文字を使い、行の長さの計算には`indent-width`をタブの幅として使う。
+**indention**に使う文字を指定する。
 
-本構成では未指定とする。既定の`"space"`と`indent-width = 4`の組み合わせで、1段が4スペースになる。
+`"space"`は、1つの**indention**に`indent-width`で指定した文字数のスペースを使う。
 
-- 型: `str`（`"space"`・`"tab"`）
+`"tab"`は、1つの**indention**にタブ1文字を使う。
+
+> ** TIPS **
+>
+> タブには、２種類が存在する。
+>
+> - ハードタブ: `\t`という制御文字をタブとして使用する。
+> - ソフトタブ: スペースによってタブを擬似的に表現する。
+>
+> Pythonでは、PEP8によりソフトタブの使用が推奨されている。
+>
+> ソフトタブが慣例なので、わざわざ新しいプロジェクトでハードタブを使う必要がない。
+>
+> tabキーを押したときどちらが入力されるかは、環境によって異なる。
+
+では、以下の場合、どうなるか？
+
+```toml
+[tool.ruff]
+indent-width = 6
+
+[tool.ruff.format]
+indent-style = "space"
+```
+
+```python
+def say_hello() -> str:
+      return "Hello!"
+###### <- 6個のスペース
+```
+
+見ての通り、`indent-width`に`6`を指定しても、特にメリットがあるとも思えない。PEP8はスペース4つの使用を推奨している。大人しく従うのが良策である。
+
+本構成では`"space"`という既定値を明示する。この値は変更するべきではないから、あえて明示する。
+
+- 型: `"space"`, `"tab"`
 - 既定値：`"space"`
-- 設定値：未指定
+- 設定値：`"space"`
 
 > **CAUTION**
 >
-> `"tab"`を指定した状態で`W191`（タブによるインデント）を有効にすると、`ruff format`は設定の衝突を警告する。
+> `"tab"`を指定した状態で`W191`を有効にすると、`ruff format`は設定の衝突を警告する。
+> `W191`は、タブの使用を違反として検出するルールである。
 
 ### `quote-style`
 
-文字列リテラルを囲む引用符の指定。`"double"`は二重引用符、`"single"`は一重引用符を優先する。`"preserve"`は元の引用符を維持する。
+文字列リテラルを囲む引用符の指定。
 
-本構成では未指定とする。既定の`"double"`を使う。
+- `"single"`: シングルクォーテーションを優先する。
+- `"double"`: ダブルクォーテーションを優先する。
+- `"preserve"`: 元の引用符を維持する。
 
-- 型: `str`（`"double"`・`"single"`・`"preserve"`）
+本構成では未指定として、既定の`"double"`を使う。
+
+- 型: `str`（`"double"`,`"single"`,`"preserve"`）
 - 既定値：`"double"`
 - 設定値：未指定
 
-> **TIP**
+> ** TIPS **
 >
-> エスケープを減らせる場合、優先設定と異なる引用符が使われることがある。例えば、`"double"`を指定しても`'say "hi"'`は一重引用符のまま残る。三重引用符の文字列やdocstringでは、`"single"`を指定しても`"""`を優先する。
+> - エスケープを減らせる場合、優先設定と異なる引用符が使われることがある。
+> - トリプルクォート(`"""`, `'''`)は、`"""`が優先される。
+
+```python
+# Before format
+import textwrap
+
+
+def describe_morning_with_dedent(
+    his_name: str = "William", her_name: str = "Elizabeth"
+) -> None:
+    '''朝の場面と挨拶を描写する文章を出力する'''
+    scene = textwrap.dedent(f'''
+        One morning {his_name} walked through London in his new suit.
+        He was off to a small party.
+        A woman in a green dress came towards him.
+    ''').strip()
+    his_action = 'He stopped and waved.'
+    his_greeting = f"\"Morning, {her_name},\" he said. \"Lovely day, isn't it?\""
+    her_reply = '"It is," she said with a smile.'
+    closing = "They walked to the party together."
+    print(f"{scene}\n{his_action}\n{his_greeting}\n{her_reply}\n{closing}")
+```
+
+```python
+# After format
+import textwrap
+
+
+def describe_morning_with_dedent(
+    his_name: str = "William", her_name: str = "Elizabeth"
+) -> None:
+    """朝の場面と挨拶を描写する文章を出力する"""
+    scene = textwrap.dedent(f"""
+        One morning {his_name} walked through London in his new suit.
+        He was off to a small party.
+        A woman in a green dress came towards him.
+    """).strip()
+    his_action = "He stopped and waved."
+    his_greeting = f'"Morning, {her_name}," he said. "Lovely day, isn\'t it?"'
+    her_reply = '"It is," she said with a smile.'
+    closing = "They walked to the party together."
+    print(f"{scene}\n{his_action}\n{his_greeting}\n{her_reply}\n{closing}")
+```
+
+```bash
+% uv run python scripts/hello.py
+One morning William walked through London in his new suit.
+He was off to a small party.
+A woman in a green dress came towards him.
+He stopped and waved.
+"Morning, Elizabeth," he said. "Lovely day, isn't it?"
+"It is," she said with a smile.
+They walked to the party together.
+```
 
 > **CAUTION**
 >
@@ -169,12 +265,12 @@ Ruffにおける開発中のスタイルを整形に適用するかどうか。�
 ## References
 
 - Ruff公式ドキュメントの`format`の設定一覧
-    - https://docs.astral.sh/ruff/settings/#format
+  - https://docs.astral.sh/ruff/settings/#format
 - Ruff 0.17.2の`FormatOptions`定義
-    - https://github.com/astral-sh/ruff/blob/0.17.2/crates/ruff_workspace/src/options.rs#L3999-L4312
+  - https://github.com/astral-sh/ruff/blob/0.17.2/crates/ruff_workspace/src/options.rs#L3999-L4312
 - Ruff 0.17.2のフォーマッタ公式ガイド
-    - https://github.com/astral-sh/ruff/blob/0.17.2/docs/formatter.md
+  - https://github.com/astral-sh/ruff/blob/0.17.2/docs/formatter.md
 - Ruff 0.17.2のフォーマッタの設定衝突を検出する条件
-    - https://github.com/astral-sh/ruff/blob/0.17.2/crates/ruff/src/commands/format.rs#L1083-L1266
+  - https://github.com/astral-sh/ruff/blob/0.17.2/crates/ruff/src/commands/format.rs#L1083-L1266
 - Gitの`eol`属性
-    - https://git-scm.com/docs/gitattributes#_eol
+  - https://git-scm.com/docs/gitattributes#_eol
